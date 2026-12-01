@@ -20,7 +20,7 @@
   "pinned": {
     "author": "Berdan",
     "role": "Team",
-    "text": "Pilot verdict on Dec 10. If Letterboxd blocks us hard, we change the approach that day, not on Dec 30."
+    "text": "Tested Dec 2: Render gets blocked on diary pages but RSS works, and a home connection gets through. Plan: RSS teaser at signup, full fetch from home Dec 20-28, RSS top-up on Dec 31."
   },
   "owners": [
     {
