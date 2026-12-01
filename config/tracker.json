@@ -5,28 +5,118 @@
   "trackerRepo": "BerdanMengunogul/movieswrapped-progress",
   "sourceRepo": "SemihMutlu07/movieswrapped",
   "siteUrl": "https://movieswrapped.netlify.app/",
+  "links": [
+    {
+      "label": "Open MoviesWrapped",
+      "url": "https://movieswrapped.netlify.app/",
+      "kind": "site"
+    },
+    {
+      "label": "Source on GitHub",
+      "url": "https://github.com/SemihMutlu07/movieswrapped",
+      "kind": "github"
+    }
+  ],
+  "pinned": {
+    "author": "Berdan",
+    "role": "Team",
+    "text": "Pilot verdict on Dec 10. If Letterboxd blocks us hard, we change the approach that day, not on Dec 30."
+  },
   "owners": [
-    { "id": "berdan", "name": "Berdan", "github": "BerdanMengunogul" },
-    { "id": "semih", "name": "Semih", "github": "SemihMutlu07" }
+    {
+      "id": "berdan",
+      "name": "Berdan",
+      "github": "BerdanMengunogul"
+    },
+    {
+      "id": "semih",
+      "name": "Semih",
+      "github": "SemihMutlu07"
+    }
   ],
   "milestones": [
-    { "id": "groundwork", "name": "Groundwork", "weight": 15, "summary": "Scope agreed, scraped data out of git." },
-    { "id": "request-page", "name": "Request page live", "weight": 15, "summary": "People can ask for their wrap with a username and email." },
-    { "id": "pilot", "name": "Pilot", "weight": 15, "summary": "30 to 50 friends run through it. We learn the fetch time and block rate." },
-    { "id": "worker", "name": "Background worker", "weight": 15, "summary": "Every signup's diary gets fetched overnight, politely." },
-    { "id": "delivery", "name": "Email and share card", "weight": 15, "summary": "A wrap lands in an inbox with a share image attached." },
-    { "id": "announce", "name": "Announced", "weight": 10, "summary": "Posts are live on Instagram, X and Letterboxd." },
-    { "id": "launch", "name": "Launch", "weight": 15, "summary": "Code frozen, test send passed, the drop goes out." }
+    {
+      "id": "groundwork",
+      "name": "Groundwork",
+      "weight": 15,
+      "summary": "Scope agreed, scraped data out of git."
+    },
+    {
+      "id": "request-page",
+      "name": "Request page live",
+      "weight": 15,
+      "summary": "People can ask for their wrap with a username and email."
+    },
+    {
+      "id": "pilot",
+      "name": "Pilot",
+      "weight": 15,
+      "summary": "30 to 50 friends run through it. We learn the fetch time and block rate."
+    },
+    {
+      "id": "worker",
+      "name": "Background worker",
+      "weight": 15,
+      "summary": "Every signup's diary gets fetched overnight, politely."
+    },
+    {
+      "id": "delivery",
+      "name": "Email and share card",
+      "weight": 15,
+      "summary": "A wrap lands in an inbox with a share image attached."
+    },
+    {
+      "id": "announce",
+      "name": "Announced",
+      "weight": 10,
+      "summary": "Posts are live on Instagram, X and Letterboxd."
+    },
+    {
+      "id": "launch",
+      "name": "Launch",
+      "weight": 15,
+      "summary": "Code frozen, test send passed, the drop goes out."
+    }
   ],
   "goals": [
-    { "id": "signups", "label": "Signups by Dec 30", "target": 1000, "current": null, "unit": "" },
-    { "id": "delivered", "label": "Wraps delivered on Dec 31", "target": 95, "current": null, "unit": "%" },
-    { "id": "followers", "label": "New followers by Jan 7", "target": 500, "current": null, "unit": "" }
+    {
+      "id": "signups",
+      "label": "Signups by Dec 30",
+      "target": 1000,
+      "current": null,
+      "unit": ""
+    },
+    {
+      "id": "delivered",
+      "label": "Wraps delivered on Dec 31",
+      "target": 95,
+      "current": null,
+      "unit": "%"
+    },
+    {
+      "id": "followers",
+      "label": "New followers by Jan 7",
+      "target": 500,
+      "current": null,
+      "unit": ""
+    }
   ],
   "dates": [
-    { "date": "2026-12-10", "label": "Pilot verdict. If Letterboxd blocks us hard, we change the approach here." },
-    { "date": "2026-12-29", "label": "Code freeze" },
-    { "date": "2026-12-30", "label": "Test send to ourselves" },
-    { "date": "2026-12-31", "label": "The drop" }
+    {
+      "date": "2026-12-10",
+      "label": "Pilot verdict. If Letterboxd blocks us hard, we change the approach here."
+    },
+    {
+      "date": "2026-12-29",
+      "label": "Code freeze"
+    },
+    {
+      "date": "2026-12-30",
+      "label": "Test send to ourselves"
+    },
+    {
+      "date": "2026-12-31",
+      "label": "The drop"
+    }
   ]
 }
