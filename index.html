@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is MoviesWrapped 2026 ready?</title>
+<meta name="description" content="Live progress toward the MoviesWrapped 2026 drop on December 31.">
+<meta name="theme-color" content="#1c1a2b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night: #1c1a2b;
+    --night-2: #24213a;
+    --frame-off: #2c2944;
+    --rule: #3a3657;
+    --screen: #efe7d4;
+    --dim: #9a95b5;
+    --amber: #e8b04b;
+    --amber-soft: #f2d49b;
+    --teal: #5fb3a8;
+    --font: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--night);
+    color: var(--screen);
+    font-family: var(--font);
+    font-size: 17px;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+  }
+  a { color: inherit; text-decoration-color: var(--amber); text-underline-offset: 3px; }
+  a:focus-visible, summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 2px; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 22px; }
+
+  /* Hero */
+  .hero { padding: 56px 0 28px; }
+  .question {
+    margin: 0;
+    font-size: clamp(20px, 4.4vw, 28px);
+    font-weight: 500;
+    font-stretch: 100%;
+    color: var(--dim);
+    letter-spacing: -0.01em;
+  }
+  .answer {
+    margin: 4px 0 0;
+    font-size: clamp(88px, 24vw, 196px);
+    line-height: 0.86;
+    font-weight: 850;
+    font-stretch: 62%;
+    letter-spacing: -0.02em;
+    color: var(--screen);
+  }
+  .answer.yes { color: var(--amber); }
+  .countdown {
+    margin: 22px 0 0;
+    font-size: clamp(18px, 3.6vw, 22px);
+    font-weight: 500;
+  }
+  .countdown b { font-weight: 750; color: var(--amber); }
+  .subtitle { margin: 8px 0 0; color: var(--dim); max-width: 56ch; }
+
+  /* Film strip progress */
+  .strip-block { padding: 18px 0 8px; }
+  .strip {
+    position: relative;
+    display: flex;
+    gap: 3px;
+    padding: 13px 4px;
+    background:
+      radial-gradient(circle at 50% 50%, var(--night) 2.2px, transparent 2.6px) 0 3px / 10px 8px repeat-x,
+      radial-gradient(circle at 50% 50%, var(--night) 2.2px, transparent 2.6px) 0 calc(100% - 3px) / 10px 8px repeat-x,
+      #0f0e19;
+    border-radius: 3px;
+  }
+  .frame {
+    flex: 1 1 0;
+    height: 46px;
+    background: var(--frame-off);
+    border-radius: 1.5px;
+    position: relative;
+    overflow: hidden;
+  }
+  .frame.cut { margin-left: 5px; }
+  .frame i {
+    position: absolute; inset: 0 auto 0 0;
+    width: 0;
+    background: linear-gradient(180deg, var(--amber-soft), var(--amber));
+    transition: width 60ms linear;
+  }
+  .strip-caption {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+    margin-top: 12px;
+  }
+  .pct { font-size: 40px; font-weight: 800; font-stretch: 75%; line-height: 1; }
+  .strip-caption p { margin: 0; color: var(--dim); text-align: right; }
+
+  /* Sections */
+  section { padding: 40px 0 8px; }
+  h2 {
+    margin: 0 0 18px;
+    line-height: 1.1;
+    font-size: 30px;
+    font-weight: 800;
+    font-stretch: 72%;
+    letter-spacing: -0.01em;
+  }
+  .rule { border: 0; border-top: 1px solid var(--rule); margin: 0; }
+
+  /* Owners */
+  .owners { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .owner-name { font-weight: 700; font-size: 20px; }
+  .owner-name::before {
+    content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%;
+    background: var(--c); margin-right: 8px; vertical-align: 2px;
+  }
+  .owner-line { color: var(--dim); margin: 2px 0 10px; }
+  .meter { height: 6px; background: var(--frame-off); border-radius: 3px; overflow: hidden; }
+  .meter span { display: block; height: 100%; background: var(--c); }
+
+  /* Ladder */
+  .ladder { list-style: none; margin: 0; padding: 0; counter-reset: step; }
+  .step { border-top: 1px solid var(--rule); padding: 16px 0 14px 46px; position: relative; counter-increment: step; }
+  .step::before {
+    content: counter(step);
+    position: absolute; left: 0; top: 13px;
+    font-size: 28px; font-weight: 800; font-stretch: 62%; color: var(--dim);
+  }
+  .step.done::before { color: var(--amber); }
+  .step.now { background: linear-gradient(90deg, rgba(232,176,75,.09), transparent 70%); }
+  .step.now::before { color: var(--screen); }
+  .step-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+  .step-name { font-weight: 700; font-size: 20px; }
+  .now-tag { color: var(--amber); font-weight: 600; font-size: 15px; margin-left: 8px; }
+  .step-count { color: var(--dim); white-space: nowrap; }
+  .step-summary { margin: 2px 0 10px; color: var(--dim); }
+  .step-bar { height: 4px; background: var(--frame-off); border-radius: 2px; overflow: hidden; }
+  .step-bar span { display: block; height: 100%; background: var(--amber); }
+  details { margin-top: 10px; }
+  summary { cursor: pointer; color: var(--dim); font-size: 15px; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: "+ "; color: var(--amber); font-weight: 700; }
+  details[open] summary::before { content: "− "; }
+  .tasks { list-style: none; margin: 10px 0 0; padding: 0; }
+  .task { display: grid; grid-template-columns: 20px 1fr auto; gap: 10px; padding: 7px 0; align-items: start; font-size: 16px; }
+  .mark { width: 14px; height: 14px; border: 1.5px solid var(--dim); border-radius: 50%; margin-top: 4px; }
+  .task.doing .mark { border-color: var(--amber); background: linear-gradient(90deg, var(--amber) 50%, transparent 50%); }
+  .task.done .mark { border-color: var(--amber); background: var(--amber); }
+  .task.done .t { color: var(--dim); text-decoration: line-through; text-decoration-color: var(--rule); }
+  .chips { display: flex; gap: 4px; }
+  .chip {
+    width: 24px; height: 24px; border-radius: 50%;
+    display: grid; place-items: center;
+    font-size: 12px; font-weight: 800; color: var(--night); background: var(--c);
+  }
+  .empty-note { color: var(--dim); font-size: 15px; margin: 8px 0 0; }
+
+  /* Goals and dates */
+  .rows { list-style: none; margin: 0; padding: 0; }
+  .row { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-top: 1px solid var(--rule); }
+  .row:last-child { border-bottom: 1px solid var(--rule); }
+  .row .v { font-weight: 700; white-space: nowrap; }
+  .row .v small { font-weight: 400; color: var(--dim); font-size: 15px; }
+  .row.past { color: var(--dim); }
+  .date { font-weight: 700; white-space: nowrap; min-width: 62px; }
+
+  /* Feed */
+  .feed { list-style: none; margin: 0; padding: 0; }
+  .feed li { display: grid; grid-template-columns: 92px 1fr; gap: 12px; padding: 10px 0; border-top: 1px solid var(--rule); }
+  .verb { color: var(--amber); font-weight: 600; font-size: 15px; }
+  .feed .meta { display: block; color: var(--dim); font-size: 14px; }
+  .feed a { text-decoration: none; }
+  .feed a:hover { text-decoration: underline; }
+
+  footer { padding: 48px 0 56px; color: var(--dim); font-size: 14px; }
+  footer p { margin: 4px 0; }
+  .notice { background: var(--night-2); color: var(--amber-soft); padding: 10px 14px; border-radius: 4px; font-size: 15px; margin-top: 18px; }
+  .error { padding: 80px 0; }
+
+  @media (max-width: 560px) {
+    .owners { grid-template-columns: 1fr; gap: 18px; }
+    .frame { height: 38px; }
+    .strip { gap: 2px; padding: 12px 3px; }
+    .frame.cut { margin-left: 3px; }
+    .feed li { grid-template-columns: 1fr; gap: 0; }
+    .strip-caption { flex-direction: column; align-items: flex-start; gap: 4px; }
+    .strip-caption p { text-align: left; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .frame i { transition: none; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap" id="app" aria-live="polite">
+  <div class="hero"><p class="question">Loading progress…</p></div>
+</main>
+
+<script>
+const FRAMES = 50;
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const pct = (x) => Math.round(x * 100);
+const ownerColor = (id, owners) => ["var(--amber)", "var(--teal)"][Math.max(0, owners.findIndex((o) => o.id === id)) % 2];
+
+function relTime(iso) {
+  const s = (Date.now() - new Date(iso)) / 1000;
+  if (s < 3600) return `${Math.max(1, Math.round(s / 60))} min ago`;
+  if (s < 86400) return `${Math.round(s / 3600)} h ago`;
+  const d = Math.round(s / 86400);
+  return d === 1 ? "yesterday" : `${d} days ago`;
+}
+function shortDate(iso) {
+  return new Date(iso + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+}
+
+function countdownText(launchAt) {
+  const ms = new Date(launchAt) - Date.now();
+  if (ms <= 0) return "The drop is out.";
+  const d = Math.floor(ms / 86400000);
+  const h = Math.floor((ms % 86400000) / 3600000);
+  const m = Math.floor((ms % 3600000) / 60000);
+  const parts = d > 0
+    ? `<b>${d}</b> ${d === 1 ? "day" : "days"}, <b>${h}</b> ${h === 1 ? "hour" : "hours"}`
+    : `<b>${h}</b> ${h === 1 ? "hour" : "hours"}, <b>${m}</b> min`;
+  return `${parts} until the drop.`;
+}
+
+function stripHtml(data) {
+  // Frames are split between milestones by weight, with a small cut between each milestone.
+  const total = data.milestones.reduce((s, m) => s + m.weight, 0) || 1;
+  let html = "", used = 0;
+  data.milestones.forEach((m, mi) => {
+    const n = mi === data.milestones.length - 1 ? FRAMES - used : Math.round(FRAMES * m.weight / total);
+    used += n;
+    for (let k = 0; k < n; k++) {
+      html += `<div class="frame${k === 0 && mi > 0 ? " cut" : ""}" data-fill="${Math.max(0, Math.min(1, m.progress * n - k))}"><i></i></div>`;
+    }
+  });
+  return html;
+}
+
+function render(data) {
+  const ready = data.overall >= 1;
+  const owners = data.owners;
+  const chip = (id) => {
+    const o = owners.find((x) => x.id === id);
+    return o ? `<span class="chip" style="--c:${ownerColor(id, owners)}" title="${esc(o.name)}">${esc(o.name[0])}</span>` : "";
+  };
+  const taskRow = (t) => `
+    <li class="task ${t.status}">
+      <span class="mark" aria-label="${t.status === "done" ? "Done" : t.status === "doing" ? "In progress" : "Not started"}"></span>
+      <span class="t">${t.url ? `<a href="${esc(t.url)}">${esc(t.title)}</a>` : esc(t.title)}</span>
+      <span class="chips">${t.owners.map(chip).join("")}</span>
+    </li>`;
+
+  const ladder = data.milestones.map((m) => {
+    const isNow = m.id === data.currentMilestone;
+    const cls = m.progress >= 1 && m.total ? "done" : isNow ? "now" : "";
+    return `
+    <li class="step ${cls}">
+      <div class="step-head">
+        <span class="step-name">${esc(m.name)}${isNow ? `<span class="now-tag">We're here</span>` : ""}</span>
+        <span class="step-count">${m.done} of ${m.total}</span>
+      </div>
+      <p class="step-summary">${esc(m.summary)} Worth ${m.weight}% of the bar.</p>
+      <div class="step-bar"><span style="width:${pct(m.progress)}%"></span></div>
+      ${m.total ? `<details${isNow ? " open" : ""}><summary>${m.total} ${m.total === 1 ? "task" : "tasks"}${m.doing ? `, ${m.doing} in progress` : ""}</summary>
+        <ul class="tasks">${m.tasks.map(taskRow).join("")}</ul></details>`
+        : `<p class="empty-note">No tasks yet. Add an issue with the label m:${esc(m.id)}.</p>`}
+    </li>`;
+  }).join("");
+
+  const ownerBlocks = owners.map((o) => `
+    <div style="--c:${ownerColor(o.id, owners)}">
+      <div class="owner-name">${esc(o.name)}</div>
+      <p class="owner-line">${o.done} of ${o.total} tasks done${o.doing ? `, ${o.doing} in progress` : ""}</p>
+      <div class="meter"><span style="width:${o.total ? pct(o.done / o.total) : 0}%"></span></div>
+    </div>`).join("");
+
+  const goals = data.goals.map((g) => `
+    <li class="row"><span>${esc(g.label)}</span>
+      <span class="v">${g.current == null ? `<small>Not counted yet, target</small> ${g.target.toLocaleString("en-US")}${esc(g.unit)}`
+        : `${g.current.toLocaleString("en-US")}${esc(g.unit)} <small>of ${g.target.toLocaleString("en-US")}${esc(g.unit)}</small>`}</span></li>`).join("");
+
+  const today = new Date().toISOString().slice(0, 10);
+  const dates = data.dates.map((d) => `
+    <li class="row${d.date < today ? " past" : ""}"><span class="date">${shortDate(d.date)}</span><span style="flex:1">${esc(d.label)}</span></li>`).join("");
+
+  const verbs = { merged: "Merged", opened: "Opened PR", commit: "Pushed", task: "Finished" };
+  const feed = data.feed.length ? data.feed.map((e) => `
+    <li><span class="verb">${verbs[e.kind] || "Updated"}</span>
+      <span>${e.url ? `<a href="${esc(e.url)}">${esc(e.title)}</a>` : esc(e.title)}
+      <span class="meta">${e.who ? esc(e.who) + ", " : ""}${relTime(e.at)}</span></span></li>`).join("")
+    : `<li><span></span><span class="meta">Nothing yet. Closed tasks and merged pull requests show up here.</span></li>`;
+
+  document.getElementById("app").innerHTML = `
+    <div class="hero">
+      <h1 class="question">${esc(data.title)}</h1>
+      <p class="answer${ready ? " yes" : ""}">${ready ? "Yes." : "Not yet."}</p>
+      <p class="countdown" id="countdown">${countdownText(data.launchAt)}</p>
+      <p class="subtitle">${esc(data.subtitle)}</p>
+      ${data.sample ? `<p class="notice">Preview with sample tasks. The live page reads the tracker repo's issues.</p>` : ""}
+    </div>
+
+    <div class="strip-block">
+      <div class="strip" role="progressbar" aria-label="Overall progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct(data.overall)}">${stripHtml(data)}</div>
+      <div class="strip-caption">
+        <span class="pct">${pct(data.overall)}% ready</span>
+        <p>${data.counts.done} of ${data.counts.total} tasks done${data.counts.doing ? `, ${data.counts.doing} in progress` : ""}</p>
+      </div>
+    </div>
+
+    <section aria-labelledby="who">
+      <h2 id="who">Who's on what</h2>
+      <div class="owners">${ownerBlocks}</div>
+    </section>
+
+    <section aria-labelledby="road">
+      <h2 id="road">The road to December 31</h2>
+      <ol class="ladder">${ladder}</ol>
+    </section>
+
+    <section aria-labelledby="goals">
+      <h2 id="goals">What counts as a win</h2>
+      <ul class="rows">${goals}</ul>
+    </section>
+
+    <section aria-labelledby="dates">
+      <h2 id="dates">Dates that matter</h2>
+      <ul class="rows">${dates}</ul>
+    </section>
+
+    <section aria-labelledby="changed">
+      <h2 id="changed">What changed</h2>
+      <ul class="feed">${feed}</ul>
+    </section>
+
+    <footer>
+      <p>Built by ${owners.map((o) => esc(o.name)).join(" and ")}. Tasks live in <a href="https://github.com/${esc(data.trackerRepo)}/issues?q=label%3Atracker">GitHub issues</a>, refreshed every 3 hours and whenever a task changes.</p>
+      <p>Last refresh ${new Date(data.generatedAt).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}. Raw data: <a href="tracker.json">tracker.json</a></p>
+    </footer>`;
+
+  lightFrames();
+  setInterval(() => {
+    const el = document.getElementById("countdown");
+    if (el) el.innerHTML = countdownText(data.launchAt);
+  }, 30000);
+}
+
+function lightFrames() {
+  // The one moment of motion: frames light up in order, like film running through a projector.
+  const frames = [...document.querySelectorAll(".frame")];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  frames.forEach((f, i) => {
+    const fill = parseFloat(f.dataset.fill);
+    if (!fill) return;
+    const set = () => { f.firstElementChild.style.width = `${fill * 100}%`; };
+    reduce ? set() : setTimeout(set, 250 + i * 45);
+  });
+}
+
+fetch("tracker.json", { cache: "no-store" })
+  .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(render)
+  .catch(() => {
+    document.getElementById("app").innerHTML = `<div class="error"><h1 class="question">The progress data didn't load.</h1>
+      <p class="subtitle">tracker.json is missing or broken. Run the "Build and publish tracker" workflow in the Actions tab to rebuild it.</p></div>`;
+  });
+</script>
+</body>
+</html>

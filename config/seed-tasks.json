@@ -1,0 +1,29 @@
+[
+  { "milestone": "groundwork", "owners": ["berdan", "semih"], "title": "Agree on scope: username-based year wrap only for Dec 31" },
+  { "milestone": "groundwork", "owners": ["semih"], "title": "Move the scraped year_wrapped JSON files out of git into Supabase" },
+  { "milestone": "groundwork", "owners": ["berdan", "semih"], "title": "Lock the launch targets (signups, delivery rate, followers)" },
+
+  { "milestone": "request-page", "owners": ["berdan"], "title": "Build the /year form: Letterboxd username, email, consent checkbox" },
+  { "milestone": "request-page", "owners": ["berdan"], "title": "Create the year_requests table in Supabase with status column" },
+  { "milestone": "request-page", "owners": ["berdan"], "title": "Write the privacy note and consent text (KVKK/GDPR)" },
+  { "milestone": "request-page", "owners": ["semih"], "title": "Check the username exists right after signup so typos fail on the spot" },
+
+  { "milestone": "pilot", "owners": ["berdan"], "title": "Get 30 to 50 friends to sign up" },
+  { "milestone": "pilot", "owners": ["semih"], "title": "Measure fetch time per user and how often Letterboxd blocks us" },
+  { "milestone": "pilot", "owners": ["berdan"], "title": "Check that pilot emails land in inboxes, not spam" },
+
+  { "milestone": "worker", "owners": ["semih"], "title": "Queue worker with a rate limit and retries" },
+  { "milestone": "worker", "owners": ["semih"], "title": "Nightly pre-fetch of every signup's diary" },
+  { "milestone": "worker", "owners": ["semih"], "title": "Dec 31 refresh that only re-fetches the newest diary page" },
+
+  { "milestone": "delivery", "owners": ["berdan"], "title": "Set up the email service (Resend or Postmark) and sending domain" },
+  { "milestone": "delivery", "owners": ["berdan"], "title": "Email template with the wrap link and share image" },
+  { "milestone": "delivery", "owners": ["semih"], "title": "Share card with our handle and a 'get yours' link" },
+
+  { "milestone": "announce", "owners": ["berdan", "semih"], "title": "Post on Instagram, X and Letterboxd" },
+  { "milestone": "announce", "owners": ["berdan"], "title": "Teaser content and countdown posts" },
+
+  { "milestone": "launch", "owners": ["berdan", "semih"], "title": "Code freeze on Dec 29" },
+  { "milestone": "launch", "owners": ["berdan"], "title": "Test send to ourselves on Dec 30" },
+  { "milestone": "launch", "owners": ["berdan", "semih"], "title": "Send every wrap on Dec 31" }
+]
