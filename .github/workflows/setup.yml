@@ -6,6 +6,7 @@ on:
 
 permissions:
   issues: write
+  actions: write
 
 jobs:
   setup:
@@ -18,3 +19,8 @@ jobs:
       - env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/setup.mjs
+      # Issues created by this job don't trigger other workflows, so start the rebuild here.
+      - name: Rebuild the page
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run tracker.yml --repo "$GITHUB_REPOSITORY"

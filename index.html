@@ -85,7 +85,8 @@
   .tag { font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: linear-gradient(90deg, var(--violet), var(--pink)); }
 
   /* Avatars */
-  .av { border-radius: 50%; display: grid; place-items: center; font-weight: 800; color: #111; background: var(--c); box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--c); }
+  .av { position: relative; overflow: hidden; border-radius: 50%; display: grid; place-items: center; font-weight: 800; color: #111; background: var(--c); box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--c); }
+  .av img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
 
   /* Panels */
   .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 26px; padding: 30px 34px; }
@@ -284,7 +285,9 @@ function posterWall() {
 function render(data) {
   const owners = data.owners.map((o, i) => ({ ...o, color: COLORS[i % COLORS.length], progress: o.total ? (o.done + 0.5 * o.doing) / o.total : 0 }));
   const byId = Object.fromEntries(owners.map((o) => [o.id, o]));
-  const av = (o) => `<span class="av" style="--c:${o.color}" title="${esc(o.name)}">${esc(o.name[0])}</span>`;
+  // GitHub profile picture, with the initial underneath in case the image can't load.
+  const pic = (o) => `<img src="https://github.com/${encodeURIComponent(o.github)}.png?size=120" alt="" loading="lazy" onerror="this.remove()">`;
+  const av = (o) => `<span class="av" style="--c:${o.color}" title="${esc(o.name)}">${esc(o.name[0])}${pic(o)}</span>`;
   const ready = data.overall >= 1;
   const current = data.milestones.find((m) => m.id === data.currentMilestone);
   const msLeft = new Date(data.launchAt) - Date.now();
@@ -339,7 +342,7 @@ function render(data) {
       <div class="rank">${i + 1}</div>
       <div>
         <div class="card-top">
-          <div class="ident"><span class="av" style="--c:${o.color}">${esc(o.name[0])}</span>
+          <div class="ident"><span class="av" style="--c:${o.color}">${esc(o.name[0])}${pic(o)}</span>
             <div><h3>${esc(o.name)}</h3><small>@${esc(o.github)}</small></div></div>
           <div class="score"><strong>${pct(o.progress)}<small>%</small></strong><span>of their tasks</span></div>
         </div>
