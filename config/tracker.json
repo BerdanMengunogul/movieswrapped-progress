@@ -20,7 +20,7 @@
   "pinned": {
     "author": "Berdan",
     "role": "Team",
-    "text": "Tested Dec 2: Render gets blocked on diary pages but RSS works, and a home connection gets through. Plan: RSS teaser at signup, full fetch from home Dec 20-28, RSS top-up on Dec 31."
+    "text": "Waitlist PR is open (/join page, teaser, signup API, privacy page). Semih: run the 013 migration in Supabase, OK the privacy page, then review and merge."
   },
   "owners": [
     {
