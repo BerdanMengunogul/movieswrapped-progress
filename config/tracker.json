@@ -20,7 +20,7 @@
   "pinned": {
     "author": "Berdan",
     "role": "Team",
-    "text": "Waitlist PR is open (/join page, teaser, signup API, privacy page). Semih: run the 013 migration in Supabase, OK the privacy page, then review and merge."
+    "text": "Waitlist is live (merged in #168). Semih, 4 PRs to merge in this order: #176 rate limit (any time, closes #23), then #174 one URL per page (#41), then switch #175 to main and merge (#43), last #170 email, only after #28 DNS and #31 Render env are done (#30)."
   },
   "owners": [
     {
