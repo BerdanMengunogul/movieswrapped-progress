@@ -20,7 +20,7 @@
   "pinned": {
     "author": "Berdan",
     "role": "Team",
-    "text": "Waitlist is live (merged in #168). Semih, 4 PRs to merge in this order: #176 rate limit (any time, closes #23), then #174 one URL per page (#41), then switch #175 to main and merge (#43), last #170 email, only after #28 DNS and #31 Render env are done (#30)."
+    "text": "Signups on /join are failing right now (#60), so don't share the link yet. Semih: fix #60 first, then the Resend DNS (#69) and Render email env vars (#70) so confirmations go out. Issues are renumbered in flow order: #60 to #105."
   },
   "owners": [
     {
