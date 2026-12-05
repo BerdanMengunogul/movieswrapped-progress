@@ -20,7 +20,7 @@
   "pinned": {
     "author": "Berdan",
     "role": "Team",
-    "text": "Signups on /join are failing right now (#60), so don't share the link yet. Semih: fix #60 first, then the Resend DNS (#69) and Render email env vars (#70) so confirmations go out. Issues are renumbered in flow order: #60 to #105."
+    "text": "Signups on /join work again and confirmation emails go out (#60, #68, #70 closed). Semih: merge SemihMutlu07/movieswrapped#179 (homepage goes to /join, #62) and #178 (Dec 31 email, #95). Once #179 is live we invite 30-50 friends for the pilot (#77) before the Dec 10 verdict (#80)."
   },
   "owners": [
     {
