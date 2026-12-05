@@ -149,6 +149,25 @@ function summarize(tasks) {
   };
 }
 
+// Live signup total from the product backend. Falls back to the hand-typed goals[].current.
+async function loadSignups() {
+  if (SAMPLE || !config.signupCountUrl) return null;
+  try {
+    const res = await fetch(config.signupCountUrl, { signal: AbortSignal.timeout(60000) });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const body = await res.json();
+    return Number.isFinite(body.total) ? body.total : null;
+  } catch (err) {
+    console.warn(`Signup count skipped: ${err.message}`);
+    return null;
+  }
+}
+
+const signups = await loadSignups();
+if (signups != null) {
+  const goal = config.goals.find((g) => g.id === "signups");
+  if (goal) goal.current = signups;
+}
 const tasks = await loadTasks();
 const activity = await loadProductActivity();
 const taskEvents = tasks
@@ -170,4 +189,5 @@ const out = {
 
 await mkdir(OUT_DIR, { recursive: true });
 await writeFile(`${OUT_DIR}/tracker.json`, JSON.stringify(out, null, 2));
+console.log(`signups: ${signups ?? "n/a"}`);
 console.log(`tracker.json: ${out.counts.done}/${out.counts.total} tasks done, overall ${(out.overall * 100).toFixed(1)}%, ${feed.length} feed items`);

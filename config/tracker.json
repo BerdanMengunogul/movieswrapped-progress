@@ -5,6 +5,7 @@
   "trackerRepo": "BerdanMengunogul/movieswrapped-progress",
   "sourceRepo": "SemihMutlu07/movieswrapped",
   "siteUrl": "https://movieswrapped.netlify.app/",
+  "signupCountUrl": "https://wrapped-backend.onrender.com/api/waitlist/count",
   "links": [
     {
       "label": "Open MoviesWrapped",

@@ -68,6 +68,11 @@
   .sub { margin: 22px 0 0; max-width: 46ch; font-size: 18px; color: #c9cad3; }
   .side { display: grid; gap: 16px; }
   .glass { background: rgba(28,29,39,.62); border: 1px solid rgba(255,255,255,.12); border-radius: 22px; padding: 20px 22px; backdrop-filter: blur(16px); }
+  .glass.signups { display: flex; align-items: center; justify-content: space-between; gap: 16px; background: linear-gradient(160deg, rgba(255,122,69,.22), rgba(28,29,39,.6)); }
+  .glass.signups strong { display: block; font-size: 44px; font-weight: 900; letter-spacing: -.04em; line-height: 1; margin-top: 8px; }
+  .glass.signups strong small { font-size: 18px; color: var(--dim); font-weight: 700; }
+  .glass.signups .live { font-size: 13px; color: var(--dim); text-align: right; }
+  .glass.signups .bump { display: block; color: var(--teal); font-weight: 700; font-size: 15px; min-height: 1.2em; }
   .glass.count { background: linear-gradient(160deg, rgba(20,70,70,.55), rgba(28,29,39,.6)); }
   .kicker { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #e7e8ee; }
   .kicker b { width: 14px; height: 14px; border-radius: 50%; background: var(--warm-1); box-shadow: 0 0 0 3px rgba(255,214,110,.25); }
@@ -374,12 +379,13 @@ function render(data) {
   }).join("");
 
   const goals = data.goals.map((g) => `
-    <div class="panel goal">
+    <div class="panel goal" data-goal="${esc(g.id)}">
       <strong>${g.current == null ? "–" : g.current.toLocaleString("en-US") + esc(g.unit)}<small> / ${g.target.toLocaleString("en-US")}${esc(g.unit)}</small></strong>
       <span>${esc(g.label)}${g.current == null ? ". Not counted yet." : ""}</span>
       <div class="mini" style="margin-top:12px"><i style="width:${g.current == null ? 0 : Math.min(100, pct(g.current / g.target))}%"></i></div>
     </div>`).join("");
 
+  const signupGoal = data.goals.find((g) => g.id === "signups");
   const today = new Date().toISOString().slice(0, 10);
   const dates = data.dates.map((d) => `<li class="${d.date < today ? "past" : ""}"><b>${shortDate(d.date)}</b><span>${esc(d.label)}</span></li>`).join("");
 
@@ -402,6 +408,11 @@ function render(data) {
         ${data.sample ? `<p class="notice">Preview with sample tasks and made-up progress. The live page reads the tracker's GitHub issues.</p>` : ""}
       </div>
       <div class="side">
+        ${signupGoal ? `<div class="glass signups" aria-live="polite">
+          <div><div class="kicker"><b></b>Signups so far</div>
+            <strong><span id="signups-now">${signupGoal.current == null ? "–" : signupGoal.current.toLocaleString("en-US")}</span><small> / ${signupGoal.target.toLocaleString("en-US")}</small></strong></div>
+          <div class="live"><span class="bump" id="signups-bump"></span><span id="signups-at">${signupGoal.current == null ? "Waiting for the count" : "As of last build"}</span></div>
+        </div>` : ""}
         <div class="glass count">
           <div class="kicker"><b></b>${msLeft > 0 ? "The drop" : "Dropped"}</div>
           <div class="clock" id="clock"></div>
@@ -452,7 +463,7 @@ function render(data) {
     <div class="panel section"><ul class="dates">${dates}</ul></div>
 
     <footer>
-      <p>Built by ${owners.map((o) => esc(o.name)).join(" and ")}. Tasks live in <a href="${issues}">GitHub issues</a> and refresh every 3 hours and whenever a task changes.</p>
+      <p>Built by ${owners.map((o) => esc(o.name)).join(" and ")}. Tasks live in <a href="${issues}">GitHub issues</a> and refresh every 3 hours and whenever a task changes. Signups update live.</p>
       <p>Raw data: <a href="tracker.json">tracker.json</a></p>
     </footer>
   </div>`;
@@ -465,6 +476,31 @@ function render(data) {
   };
   tickClock();
   setInterval(tickClock, 1000);
+
+  // Signups update live: ask the backend every minute, so each new signup shows without a rebuild.
+  if (signupGoal && data.signupCountUrl) {
+    let shown = signupGoal.current;
+    const setSignups = (n) => {
+      const bump = shown != null && n > shown ? n - shown : 0;
+      shown = n;
+      signupGoal.current = n;
+      document.getElementById("signups-now").textContent = n.toLocaleString("en-US");
+      document.getElementById("signups-at").textContent = `Live · ${new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}`;
+      if (bump) document.getElementById("signups-bump").textContent = `+${bump} just now`;
+      const card = document.querySelector('.goal[data-goal="signups"]');
+      if (card) {
+        card.querySelector("strong").innerHTML = `${n.toLocaleString("en-US")}<small> / ${signupGoal.target.toLocaleString("en-US")}</small>`;
+        card.querySelector("span").textContent = signupGoal.label;
+        card.querySelector(".mini i").style.width = `${Math.min(100, pct(n / signupGoal.target))}%`;
+      }
+    };
+    const poll = () => fetch(data.signupCountUrl, { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((b) => { if (b && Number.isFinite(b.total)) setSignups(b.total); })
+      .catch(() => {});
+    poll();
+    setInterval(poll, 60000);
+  }
 
   // The one motion moment: the bar fills and the racers slide to their spots.
   requestAnimationFrame(() => requestAnimationFrame(() => {
