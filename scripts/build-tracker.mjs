@@ -149,14 +149,31 @@ function summarize(tasks) {
   };
 }
 
-// Live signup total from the product backend. Falls back to the hand-typed goals[].current.
+// Signup total = people who got the waitlist confirmation email in Resend (one per new signup).
+// Needs RESEND_API_KEY (full access, so it can list emails). Only the count leaves this script.
 async function loadSignups() {
-  if (SAMPLE || !config.signupCountUrl) return null;
+  const key = process.env.RESEND_API_KEY;
+  const subjects = new Set((config.signupEmailSubjects || []).map((x) => x.trim().toLowerCase()));
+  if (SAMPLE || !key || !subjects.size) return null;
   try {
-    const res = await fetch(config.signupCountUrl, { signal: AbortSignal.timeout(60000) });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const body = await res.json();
-    return Number.isFinite(body.total) ? body.total : null;
+    const people = new Set();
+    let after = null;
+    for (let page = 0; page < 100; page++) {
+      const url = `https://api.resend.com/emails?limit=100${after ? `&after=${after}` : ""}`;
+      const res = await fetch(url, { headers: { Authorization: `Bearer ${key}` } });
+      if (res.status === 429) { await new Promise((r) => setTimeout(r, 1500)); page--; continue; }
+      if (!res.ok) throw new Error(`Resend ${res.status}: ${await res.text()}`);
+      const body = await res.json();
+      for (const e of body.data || []) {
+        if (!subjects.has((e.subject || "").trim().toLowerCase())) continue;
+        if (["bounced", "failed", "canceled"].includes(e.last_event)) continue;
+        for (const to of [].concat(e.to || [])) people.add(String(to).toLowerCase());
+      }
+      if (!body.has_more || !body.data?.length) break;
+      after = body.data[body.data.length - 1].id;
+      await new Promise((r) => setTimeout(r, 300));
+    }
+    return people.size;
   } catch (err) {
     console.warn(`Signup count skipped: ${err.message}`);
     return null;

@@ -2,7 +2,7 @@ name: Build and publish tracker
 
 on:
   schedule:
-    - cron: "17 */3 * * *"   # every 3 hours
+    - cron: "*/10 * * * *"   # every 10 minutes (signup count + tasks)
   issues:
     types: [opened, edited, closed, reopened, labeled, unlabeled, deleted, assigned, unassigned]
   push:
@@ -30,6 +30,7 @@ jobs:
       - name: Build tracker.json
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
         run: |
           mkdir -p site
           cp index.html site/

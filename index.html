@@ -463,7 +463,7 @@ function render(data) {
     <div class="panel section"><ul class="dates">${dates}</ul></div>
 
     <footer>
-      <p>Built by ${owners.map((o) => esc(o.name)).join(" and ")}. Tasks live in <a href="${issues}">GitHub issues</a> and refresh every 3 hours and whenever a task changes. Signups update live.</p>
+      <p>Built by ${owners.map((o) => esc(o.name)).join(" and ")}. Tasks live in <a href="${issues}">GitHub issues</a> and refresh every 3 hours and whenever a task changes. Signups refresh every 10 minutes from the confirmation emails.</p>
       <p>Raw data: <a href="tracker.json">tracker.json</a></p>
     </footer>
   </div>`;
@@ -477,16 +477,17 @@ function render(data) {
   tickClock();
   setInterval(tickClock, 1000);
 
-  // Signups update live: ask the backend every minute, so each new signup shows without a rebuild.
-  if (signupGoal && data.signupCountUrl) {
+  // Signups: re-read tracker.json every minute so a new count shows without reloading the page.
+  if (signupGoal) {
     let shown = signupGoal.current;
-    const setSignups = (n) => {
+    const at = (iso) => new Date(iso).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Istanbul" });
+    if (shown != null) document.getElementById("signups-at").textContent = `Updated ${at(data.generatedAt)}`;
+    const setSignups = (n, iso) => {
       const bump = shown != null && n > shown ? n - shown : 0;
       shown = n;
-      signupGoal.current = n;
       document.getElementById("signups-now").textContent = n.toLocaleString("en-US");
-      document.getElementById("signups-at").textContent = `Live · ${new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}`;
-      if (bump) document.getElementById("signups-bump").textContent = `+${bump} just now`;
+      document.getElementById("signups-at").textContent = `Updated ${at(iso)}`;
+      if (bump) document.getElementById("signups-bump").textContent = `+${bump} new`;
       const card = document.querySelector('.goal[data-goal="signups"]');
       if (card) {
         card.querySelector("strong").innerHTML = `${n.toLocaleString("en-US")}<small> / ${signupGoal.target.toLocaleString("en-US")}</small>`;
@@ -494,12 +495,10 @@ function render(data) {
         card.querySelector(".mini i").style.width = `${Math.min(100, pct(n / signupGoal.target))}%`;
       }
     };
-    const poll = () => fetch(data.signupCountUrl, { cache: "no-store" })
+    setInterval(() => fetch("tracker.json", { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))
-      .then((b) => { if (b && Number.isFinite(b.total)) setSignups(b.total); })
-      .catch(() => {});
-    poll();
-    setInterval(poll, 60000);
+      .then((d) => { const g = d?.goals?.find((x) => x.id === "signups"); if (g?.current != null) setSignups(g.current, d.generatedAt); })
+      .catch(() => {}), 60000);
   }
 
   // The one motion moment: the bar fills and the racers slide to their spots.

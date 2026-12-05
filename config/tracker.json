@@ -5,7 +5,10 @@
   "trackerRepo": "BerdanMengunogul/movieswrapped-progress",
   "sourceRepo": "SemihMutlu07/movieswrapped",
   "siteUrl": "https://movieswrapped.netlify.app/",
-  "signupCountUrl": "https://wrapped-backend.onrender.com/api/waitlist/count",
+  "signupEmailSubjects": [
+    "You're on the list for your 2026 wrap",
+    "2026 wrap listesine girdin"
+  ],
   "links": [
     {
       "label": "Open MoviesWrapped",
