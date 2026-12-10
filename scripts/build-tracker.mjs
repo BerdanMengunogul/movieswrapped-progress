@@ -13,16 +13,38 @@ const OUT_DIR = process.env.OUT_DIR || "site";
 const config = JSON.parse(await readFile("config/tracker.json", "utf8"));
 const API = "https://api.github.com";
 
+// GitHub sometimes answers 5xx ("No server is currently available") for a few seconds.
+// Retry those and dropped connections a few times before failing the build.
+const RETRY_DELAYS_MS = [2000, 5000, 10000];
+
 async function gh(path) {
-  const res = await fetch(`${API}${path}`, {
-    headers: {
-      Accept: "application/vnd.github+json",
-      "X-GitHub-Api-Version": "2022-11-28",
-      ...(process.env.GITHUB_TOKEN ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {}),
-    },
-  });
-  if (!res.ok) throw new Error(`GitHub ${res.status} on ${path}: ${await res.text()}`);
-  return res.json();
+  for (let attempt = 0; ; attempt++) {
+    let res;
+    try {
+      res = await fetch(`${API}${path}`, {
+        headers: {
+          Accept: "application/vnd.github+json",
+          "X-GitHub-Api-Version": "2022-11-28",
+          ...(process.env.GITHUB_TOKEN ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {}),
+        },
+      });
+    } catch (err) {
+      if (attempt < RETRY_DELAYS_MS.length) {
+        console.warn(`GitHub request failed on ${path} (${err.message}), retrying`);
+        await new Promise((r) => setTimeout(r, RETRY_DELAYS_MS[attempt]));
+        continue;
+      }
+      throw err;
+    }
+    if (res.ok) return res.json();
+    const body = await res.text();
+    if (res.status >= 500 && attempt < RETRY_DELAYS_MS.length) {
+      console.warn(`GitHub ${res.status} on ${path}, retrying`);
+      await new Promise((r) => setTimeout(r, RETRY_DELAYS_MS[attempt]));
+      continue;
+    }
+    throw new Error(`GitHub ${res.status} on ${path}: ${body}`);
+  }
 }
 
 async function ghAll(path) {
