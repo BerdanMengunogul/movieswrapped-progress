@@ -24,7 +24,7 @@
   "pinned": {
     "author": "Berdan",
     "role": "Team",
-    "text": "Signups on /join work again and confirmation emails go out (#60, #68, #70 closed). Semih: merge SemihMutlu07/movieswrapped#179 (homepage goes to /join, #62) and #178 (Dec 31 email, #95). Once #179 is live we invite 30-50 friends for the pilot (#77) before the Dec 10 verdict (#80)."
+    "text": "Dec 10 verdict: keep the plan (#80). The home pilot fetched 47 real users with 0 blocks at ~14s each, so 1,000 signups fit in one ~4h night (#78, #79). Fixes are pushed to SemihMutlu07/movieswrapped#190. Semih: review and merge #190, and export the year_requests usernames as a CSV for the batch (#87). Wraps are for signups only until Dec 31."
   },
   "owners": [
     {
