@@ -7,7 +7,7 @@ A public page that answers one question: is MoviesWrapped 2026 ready for the Dec
 - **Tasks are GitHub issues in this repo** with the `tracker` label. Only collaborators can add labels, so issues opened by strangers never count.
 - Each task has one milestone label (`m:groundwork`, `m:request-page`, `m:pilot`, `m:worker`, `m:delivery`, `m:announce`, `m:launch`) and one or two owner labels (`owner:berdan`, `owner:semih`).
 - Open = not started. Add the `doing` label = half done. Close it = done. Close as "not planned" = dropped, doesn't count.
-- The **Build and publish tracker** workflow runs every 10 minutes and whenever an issue changes. It writes `tracker.json` and deploys the page to GitHub Pages.
+- The **Build and publish tracker** workflow runs every 10 minutes and whenever an issue changes. It writes `tracker.json`, pushes it to the `tracker-data` branch, and deploys the page to GitHub Pages. The page reads whichever copy is newer, because Pages skips redeploys of an unchanged commit.
 - The "What changed" feed also reads merged pull requests and recent commits from `SemihMutlu07/movieswrapped`. It never writes there.
 
 ## First-time setup

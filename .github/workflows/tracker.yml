@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   issues: read
   pages: write
   id-token: write
@@ -35,6 +35,21 @@ jobs:
           mkdir -p site
           cp index.html site/
           node scripts/build-tracker.mjs
+      # Pages skips redeploys of the same commit (scheduled runs reuse main's SHA),
+      # so the page also reads tracker.json from this branch. One commit, force-pushed.
+      - name: Push tracker.json to the tracker-data branch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          data="$RUNNER_TEMP/tracker-data"
+          mkdir -p "$data" && cp site/tracker.json "$data/"
+          cd "$data"
+          git init -q -b tracker-data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tracker.json
+          git commit -q -m "tracker.json $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          git push -q -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" tracker-data
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

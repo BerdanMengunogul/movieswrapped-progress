@@ -495,8 +495,7 @@ function render(data) {
         card.querySelector(".mini i").style.width = `${Math.min(100, pct(n / signupGoal.target))}%`;
       }
     };
-    setInterval(() => fetch("tracker.json", { cache: "no-store" })
-      .then((r) => (r.ok ? r.json() : null))
+    setInterval(() => loadTracker()
       .then((d) => { const g = d?.goals?.find((x) => x.id === "signups"); if (g?.current != null) setSignups(g.current, d.generatedAt); })
       .catch(() => {}), 60000);
   }
@@ -509,8 +508,21 @@ function render(data) {
   }));
 }
 
-fetch("tracker.json", { cache: "no-store" })
-  .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+// Every build also pushes tracker.json to the tracker-data branch. GitHub Pages
+// skips redeploys of the same commit, so the copy next to this page can go stale;
+// take whichever of the two is newer.
+const LIVE_DATA = "https://raw.githubusercontent.com/BerdanMengunogul/movieswrapped-progress/tracker-data/tracker.json";
+function loadTracker() {
+  const get = (url) => fetch(url, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  return Promise.all([get(`${LIVE_DATA}?t=${Date.now()}`), get("tracker.json")]).then(([live, local]) => {
+    if (!live) return local;
+    if (!local) return live;
+    return new Date(live.generatedAt) >= new Date(local.generatedAt) ? live : local;
+  });
+}
+
+loadTracker()
+  .then((d) => { if (!d) throw new Error("no data"); return d; })
   .then(render)
   .catch(() => {
     document.getElementById("app").innerHTML = `<div class="wrap error"><h1>The progress data didn't load.</h1>
