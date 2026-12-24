@@ -1,6 +1,6 @@
 # MoviesWrapped progress
 
-A public page that answers one question: is MoviesWrapped 2026 ready for the December 31 drop?
+A public page that answers one question: is MoviesWrapped 2026 ready for the January 1 drop?
 
 ## How it works
 

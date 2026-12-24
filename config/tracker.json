@@ -1,13 +1,17 @@
 {
   "title": "Is MoviesWrapped 2026 ready?",
-  "subtitle": "Personal Letterboxd year wraps, delivered to everyone who signs up, on December 31.",
-  "launchAt": "2026-12-31T00:00:00+03:00",
+  "subtitle": "Personal Letterboxd year wraps, delivered to everyone who signs up, on January 1.",
+  "launchAt": "2027-01-01T00:00:00+03:00",
   "trackerRepo": "BerdanMengunogul/movieswrapped-progress",
   "sourceRepo": "SemihMutlu07/movieswrapped",
   "siteUrl": "https://movieswrapped.netlify.app/",
   "signupEmailSubjects": [
     "You're on the list for your 2026 wrap",
-    "2026 wrap listesine girdin"
+    "2026 wrap listesine girdin",
+    "Ya estás en la lista para tu resumen de 2026",
+    "Você está na lista da sua retrospectiva de 2026",
+    "Kamu masuk daftar ringkasan 2026",
+    "你已加入 2026 回顧名單"
   ],
   "links": [
     {
@@ -24,7 +28,7 @@
   "pinned": {
     "author": "Berdan",
     "role": "Team",
-    "text": "Dec 10 verdict: keep the plan (#80). The home pilot fetched 47 real users with 0 blocks at ~14s each, so 1,000 signups fit in one ~4h night (#78, #79). Fixes are pushed to SemihMutlu07/movieswrapped#190. Semih: review and merge #190, and export the year_requests usernames as a CSV for the batch (#87). Wraps are for signups only until Dec 31."
+    "text": "The drop is now January 1, 2027, so films watched on December 31 count too. The site and signup emails already say so (SemihMutlu07/movieswrapped#281). Before the drop: upgrade Resend (#96), merge SemihMutlu07/movieswrapped#280 and #259, and finish the diary fetch (#87). On January 1: merge SemihMutlu07/movieswrapped#235 first, then send (#100)."
   },
   "owners": [
     {
@@ -92,7 +96,7 @@
     },
     {
       "id": "delivered",
-      "label": "Wraps delivered on Dec 31",
+      "label": "Wraps delivered on Jan 1",
       "target": 95,
       "current": null,
       "unit": "%"
@@ -119,7 +123,7 @@
       "label": "Test send to ourselves"
     },
     {
-      "date": "2026-12-31",
+      "date": "2027-01-01",
       "label": "The drop"
     }
   ]
