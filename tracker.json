@@ -1,0 +1,1328 @@
+{
+  "generatedAt": "2026-12-26T16:20:41.965Z",
+  "sample": false,
+  "title": "Is MoviesWrapped 2026 ready?",
+  "subtitle": "Personal Letterboxd year wraps, delivered to everyone who signs up, on January 1.",
+  "launchAt": "2027-01-01T00:00:00+03:00",
+  "trackerRepo": "BerdanMengunogul/movieswrapped-progress",
+  "sourceRepo": "SemihMutlu07/movieswrapped",
+  "siteUrl": "https://movieswrapped.netlify.app/",
+  "signupEmailSubjects": [
+    "You're on the list for your 2026 wrap",
+    "2026 wrap listesine girdin",
+    "Ya estás en la lista para tu resumen de 2026",
+    "Você está na lista da sua retrospectiva de 2026",
+    "Kamu masuk daftar ringkasan 2026",
+    "你已加入 2026 回顧名單"
+  ],
+  "links": [
+    {
+      "label": "Open MoviesWrapped",
+      "url": "https://movieswrapped.netlify.app/",
+      "kind": "site"
+    },
+    {
+      "label": "Source on GitHub",
+      "url": "https://github.com/SemihMutlu07/movieswrapped",
+      "kind": "github"
+    }
+  ],
+  "pinned": {
+    "author": "Berdan",
+    "role": "Team",
+    "text": "The drop is now January 1, 2027, so films watched on December 31 count too. The site and signup emails already say so (SemihMutlu07/movieswrapped#281). Before the drop: upgrade Resend (#96), merge SemihMutlu07/movieswrapped#280 and #259, and finish the diary fetch (#87). On January 1: merge SemihMutlu07/movieswrapped#235 first, then send (#100)."
+  },
+  "owners": [
+    {
+      "id": "berdan",
+      "name": "Berdan",
+      "github": "BerdanMengunogul",
+      "done": 29,
+      "doing": 1,
+      "total": 48
+    },
+    {
+      "id": "semih",
+      "name": "Semih",
+      "github": "SemihMutlu07",
+      "done": 33,
+      "doing": 0,
+      "total": 51
+    }
+  ],
+  "milestones": [
+    {
+      "id": "groundwork",
+      "name": "Groundwork",
+      "weight": 15,
+      "summary": "Scope agreed, scraped data out of git.",
+      "progress": 0.8,
+      "done": 4,
+      "doing": 0,
+      "total": 5,
+      "tasks": [
+        {
+          "number": 84,
+          "title": "Move the scraped year_wrapped JSON files out of git into Supabase",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/84",
+          "milestone": "groundwork",
+          "owners": [
+            "semih"
+          ],
+          "status": "todo",
+          "updatedAt": "2026-12-05T15:02:16Z",
+          "closedAt": null,
+          "closedBy": null
+        },
+        {
+          "number": 112,
+          "title": "Turn the backend security CI green: finish the pip-audit pins in PR #139",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/112",
+          "milestone": "groundwork",
+          "owners": [
+            "berdan",
+            "semih"
+          ],
+          "status": "done",
+          "updatedAt": "2026-12-19T14:15:58Z",
+          "closedAt": "2026-12-19T14:15:58Z",
+          "closedBy": "BerdanMengunogul"
+        },
+        {
+          "number": 105,
+          "title": "Close stale PRs #162-164 and sort out the open Dependabot updates in the main repo",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/105",
+          "milestone": "groundwork",
+          "owners": [
+            "semih"
+          ],
+          "status": "done",
+          "updatedAt": "2026-12-25T19:33:56Z",
+          "closedAt": "2026-12-25T19:33:56Z",
+          "closedBy": "BerdanMengunogul"
+        },
+        {
+          "number": 3,
+          "title": "Lock the launch targets (signups, delivery rate, followers)",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/3",
+          "milestone": "groundwork",
+          "owners": [
+            "berdan",
+            "semih"
+          ],
+          "status": "done",
+          "updatedAt": "2026-12-01T23:25:25Z",
+          "closedAt": "2026-12-01T23:25:25Z",
+          "closedBy": "BerdanMengunogul"
+        },
+        {
+          "number": 1,
+          "title": "Agree on scope: username-based year wrap only for Dec 31",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/1",
+          "milestone": "groundwork",
+          "owners": [
+            "berdan",
+            "semih"
+          ],
+          "status": "done",
+          "updatedAt": "2026-12-01T23:27:23Z",
+          "closedAt": "2026-12-01T23:27:23Z",
+          "closedBy": "BerdanMengunogul"
+        }
+      ]
+    },
+    {
+      "id": "request-page",
+      "name": "Request page live",
+      "weight": 15,
+      "summary": "People can ask for their wrap with a username and email.",
+      "progress": 0.9375,
+      "done": 15,
+      "doing": 0,
+      "total": 16,
+      "tasks": [
+        {
+          "number": 76,
+          "title": "Update PostHog funnels to the new /join and /year URLs",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/76",
+          "milestone": "request-page",
+          "owners": [
+            "semih"
+          ],
+          "status": "todo",
+          "updatedAt": "2026-12-05T15:01:57Z",
+          "closedAt": null,
+          "closedBy": null
+        },
+        {
+          "number": 120,
+          "title": "Record where signups come from + optional 'How did you hear about us?' field",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/120",
+          "milestone": "request-page",
+          "owners": [
+            "berdan",
+            "semih"
+          ],
+          "status": "done",
+          "updatedAt": "2026-12-19T13:06:10Z",
+          "closedAt": "2026-12-19T13:06:10Z",
+          "closedBy": "BerdanMengunogul"
+        },
+        {
+          "number": 74,
+          "title": "Add follow links to the 'you're on the list' screen",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/74",
+          "milestone": "request-page",
+          "owners": [
+            "berdan"
+          ],
+          "status": "done",
+          "updatedAt": "2026-12-23T21:53:46Z",
+          "closedAt": "2026-12-23T21:53:46Z",
+          "closedBy": "BerdanMengunogul"
+        },
+        {
+          "number": 64,
+          "title": "Pages under the main layout say they're the homepage (canonical) — /join and /privacy may not be indexed",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/64",
+          "milestone": "request-page",
+          "owners": [
+            "berdan"
+          ],
+          "status": "done",
+          "updatedAt": "2026-12-19T13:57:31Z",
+          "closedAt": "2026-12-19T13:57:31Z",
+          "closedBy": "BerdanMengunogul"
+        },
+        {
+          "number": 63,
+          "title": "Hide or relabel the homepage 'Wrap my year' box (live scrape removed in #169)",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/63",
+          "milestone": "request-page",
+          "owners": [
+            "semih"
+          ],
+          "status": "done",
+          "updatedAt": "2026-12-23T23:22:49Z",
+          "closedAt": "2026-12-23T23:22:49Z",
+          "closedBy": "BerdanMengunogul"
+        },
+        {
+          "number": 62,
+          "title": "Homepage doesn't link to /join: redirect / to /join until Dec 31",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/62",
+          "milestone": "request-page",
+          "owners": [
+            "semih"
+          ],
+          "status": "done",
+          "updatedAt": "2026-12-05T21:15:11Z",
+          "closedAt": "2026-12-05T21:15:11Z",
+          "closedBy": "BerdanMengunogul"
+        },
+        {
+          "number": 61,
+          "title": "Alert us when signups fail",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/61",
+          "milestone": "request-page",
+          "owners": [
+            "berdan",
+            "semih"
+          ],
+          "status": "done",
+          "updatedAt": "2026-12-23T23:22:51Z",
+          "closedAt": "2026-12-23T23:22:51Z",
+          "closedBy": "BerdanMengunogul"
+        },
+        {
+          "number": 60,
+          "title": "URGENT: /join signups fail to save (\"Yerini kaydedemedik\")",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/60",
+          "milestone": "request-page",
+          "owners": [
+            "semih"
+          ],
+          "status": "done",
+          "updatedAt": "2026-12-05T19:09:04Z",
+          "closedAt": "2026-12-05T19:09:04Z",
+          "closedBy": "BerdanMengunogul"
+        },
+        {
+          "number": 43,
+          "title": "Merge the /year?u= hydration fix (PR #175)",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/43",
+          "milestone": "request-page",
+          "owners": [
+            "semih"
+          ],
+          "status": "done",
+          "updatedAt": "2026-12-05T14:02:05Z",
+          "closedAt": "2026-12-05T14:02:05Z",
+          "closedBy": "BerdanMengunogul"
+        },
+        {
+          "number": 41,
+          "title": "Remove /en and /tr URL prefixes (Turkish default, EN toggle)",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/41",
+          "milestone": "request-page",
+          "owners": [
+            "semih"
+          ],
+          "status": "done",
+          "updatedAt": "2026-12-05T14:02:03Z",
+          "closedAt": "2026-12-05T14:02:03Z",
+          "closedBy": "BerdanMengunogul"
+        },
+        {
+          "number": 23,
+          "title": "Fix the signup rate limit: read the real visitor IP on Render (PR #176)",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/23",
+          "milestone": "request-page",
+          "owners": [
+            "semih"
+          ],
+          "status": "done",
+          "updatedAt": "2026-12-05T14:02:08Z",
+          "closedAt": "2026-12-05T14:02:08Z",
+          "closedBy": "BerdanMengunogul"
+        },
+        {
+          "number": 22,
+          "title": "RSS teaser on signup (\"Found you, 47 films so far\")",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/22",
+          "milestone": "request-page",
+          "owners": [
+            "berdan",
+            "semih"
+          ],
+          "status": "done",
+          "updatedAt": "2026-12-04T06:14:49Z",
+          "closedAt": "2026-12-04T06:14:49Z",
+          "closedBy": "BerdanMengunogul"
+        },
+        {
+          "number": 7,
+          "title": "Check the username exists right after signup so typos fail on the spot",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/7",
+          "milestone": "request-page",
+          "owners": [
+            "berdan",
+            "semih"
+          ],
+          "status": "done",
+          "updatedAt": "2026-12-04T06:14:27Z",
+          "closedAt": "2026-12-04T06:14:27Z",
+          "closedBy": "BerdanMengunogul"
+        },
+        {
+          "number": 6,
+          "title": "Write the privacy note and consent text (KVKK/GDPR)",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/6",
+          "milestone": "request-page",
+          "owners": [
+            "berdan"
+          ],
+          "status": "done",
+          "updatedAt": "2026-12-04T06:14:05Z",
+          "closedAt": "2026-12-04T06:14:05Z",
+          "closedBy": "BerdanMengunogul"
+        },
+        {
+          "number": 5,
+          "title": "Create the year_requests table in Supabase with status column",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/5",
+          "milestone": "request-page",
+          "owners": [
+            "berdan"
+          ],
+          "status": "done",
+          "updatedAt": "2026-12-04T06:13:44Z",
+          "closedAt": "2026-12-04T06:13:44Z",
+          "closedBy": "BerdanMengunogul"
+        },
+        {
+          "number": 4,
+          "title": "Build the /year form: Letterboxd username, email, consent checkbox",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/4",
+          "milestone": "request-page",
+          "owners": [
+            "berdan"
+          ],
+          "status": "done",
+          "updatedAt": "2026-12-04T06:13:18Z",
+          "closedAt": "2026-12-04T06:13:18Z",
+          "closedBy": "BerdanMengunogul"
+        }
+      ]
+    },
+    {
+      "id": "pilot",
+      "name": "Pilot",
+      "weight": 15,
+      "summary": "30 to 50 friends run through it. We learn the fetch time and block rate.",
+      "progress": 1,
+      "done": 6,
+      "doing": 0,
+      "total": 6,
+      "tasks": [
+        {
+          "number": 80,
+          "title": "Dec 10: pilot verdict — keep the plan or change approach",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/80",
+          "milestone": "pilot",
+          "owners": [
+            "berdan",
+            "semih"
+          ],
+          "status": "done",
+          "updatedAt": "2026-12-10T17:27:42Z",
+          "closedAt": "2026-12-10T17:27:42Z",
+          "closedBy": "BerdanMengunogul"
+        },
+        {
+          "number": 79,
+          "title": "Measure fetch time per user and how often Letterboxd blocks us",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/79",
+          "milestone": "pilot",
+          "owners": [
+            "semih"
+          ],
+          "status": "done",
+          "updatedAt": "2026-12-10T17:27:41Z",
+          "closedAt": "2026-12-10T17:27:40Z",
+          "closedBy": "BerdanMengunogul"
+        },
+        {
+          "number": 78,
+          "title": "Test home-connection fetch with 30-50 real users",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/78",
+          "milestone": "pilot",
+          "owners": [
+            "berdan"
+          ],
+          "status": "done",
+          "updatedAt": "2026-12-10T17:27:39Z",
+          "closedAt": "2026-12-10T17:27:39Z",
+          "closedBy": "BerdanMengunogul"
+        },
+        {
+          "number": 77,
+          "title": "Get 30 to 50 friends to sign up",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/77",
+          "milestone": "pilot",
+          "owners": [
+            "berdan"
+          ],
+          "status": "done",
+          "updatedAt": "2026-12-07T11:58:09Z",
+          "closedAt": "2026-12-07T11:58:09Z",
+          "closedBy": "BerdanMengunogul"
+        },
+        {
+          "number": 75,
+          "title": "Show the real signup count on the progress page",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/75",
+          "milestone": "pilot",
+          "owners": [
+            "berdan",
+            "semih"
+          ],
+          "status": "done",
+          "updatedAt": "2026-12-07T12:06:28Z",
+          "closedAt": "2026-12-07T12:06:28Z",
+          "closedBy": "BerdanMengunogul"
+        },
+        {
+          "number": 72,
+          "title": "Check that pilot emails land in inboxes, not spam",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/72",
+          "milestone": "pilot",
+          "owners": [
+            "berdan"
+          ],
+          "status": "done",
+          "updatedAt": "2026-12-19T14:34:30Z",
+          "closedAt": "2026-12-19T14:34:30Z",
+          "closedBy": "BerdanMengunogul"
+        }
+      ]
+    },
+    {
+      "id": "worker",
+      "name": "Background worker",
+      "weight": 15,
+      "summary": "Every signup's diary gets fetched overnight, politely.",
+      "progress": 0.42857142857142855,
+      "done": 3,
+      "doing": 0,
+      "total": 7,
+      "tasks": [
+        {
+          "number": 114,
+          "title": "Finish the 2026 batch: resume the TMDB enrichment and write 2026-report.json",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/114",
+          "milestone": "worker",
+          "owners": [
+            "semih"
+          ],
+          "status": "todo",
+          "updatedAt": "2026-12-11T20:17:48Z",
+          "closedAt": null,
+          "closedBy": null
+        },
+        {
+          "number": 88,
+          "title": "Dec 31-Jan 1: re-run the batch for everyone so late-December films count",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/88",
+          "milestone": "worker",
+          "owners": [
+            "semih"
+          ],
+          "status": "todo",
+          "updatedAt": "2026-12-25T19:33:54Z",
+          "closedAt": null,
+          "closedBy": null
+        },
+        {
+          "number": 87,
+          "title": "Full diary batch fetch from home PC (Dec 20-28)",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/87",
+          "milestone": "worker",
+          "owners": [
+            "berdan",
+            "semih"
+          ],
+          "status": "todo",
+          "updatedAt": "2026-12-25T19:33:53Z",
+          "closedAt": null,
+          "closedBy": null
+        },
+        {
+          "number": 85,
+          "title": "Supabase films table as the TMDB cache (replace the tmdb_cache/ folder)",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/85",
+          "milestone": "worker",
+          "owners": [
+            "berdan",
+            "semih"
+          ],
+          "status": "todo",
+          "updatedAt": "2026-12-24T16:46:42Z",
+          "closedAt": null,
+          "closedBy": null
+        },
+        {
+          "number": 115,
+          "title": "Write the year_wrapped results into Supabase (mw_new: films + year_wrapped tables)",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/115",
+          "milestone": "worker",
+          "owners": [
+            "berdan",
+            "semih"
+          ],
+          "status": "done",
+          "updatedAt": "2026-12-19T13:06:17Z",
+          "closedAt": "2026-12-19T13:06:17Z",
+          "closedBy": "BerdanMengunogul"
+        },
+        {
+          "number": 111,
+          "title": "Get the batch tool (PR #190) mergeable: re-run the flaky frontend CI and review it",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/111",
+          "milestone": "worker",
+          "owners": [
+            "berdan",
+            "semih"
+          ],
+          "status": "done",
+          "updatedAt": "2026-12-19T13:06:15Z",
+          "closedAt": "2026-12-19T13:06:15Z",
+          "closedBy": "BerdanMengunogul"
+        },
+        {
+          "number": 86,
+          "title": "Queue worker with a rate limit and retries",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/86",
+          "milestone": "worker",
+          "owners": [
+            "semih"
+          ],
+          "status": "done",
+          "updatedAt": "2026-12-19T14:16:03Z",
+          "closedAt": "2026-12-19T14:16:03Z",
+          "closedBy": "BerdanMengunogul"
+        }
+      ]
+    },
+    {
+      "id": "delivery",
+      "name": "Email and share card",
+      "weight": 15,
+      "summary": "A wrap lands in an inbox with a share image attached.",
+      "progress": 0.9,
+      "done": 13,
+      "doing": 1,
+      "total": 15,
+      "tasks": [
+        {
+          "number": 95,
+          "title": "Email template with the wrap link and share image",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/95",
+          "milestone": "delivery",
+          "owners": [
+            "berdan"
+          ],
+          "status": "doing",
+          "updatedAt": "2026-12-24T16:46:38Z",
+          "closedAt": null,
+          "closedBy": null
+        },
+        {
+          "number": 125,
+          "title": "Choose the final wrap design before the Dec 29 freeze",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/125",
+          "milestone": "delivery",
+          "owners": [
+            "berdan",
+            "semih"
+          ],
+          "status": "todo",
+          "updatedAt": "2026-12-25T19:35:45Z",
+          "closedAt": null,
+          "closedBy": null
+        },
+        {
+          "number": 110,
+          "title": "Review and merge PR #208: free year stats, new story cards, TMDB poster fallback",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/110",
+          "milestone": "delivery",
+          "owners": [
+            "semih"
+          ],
+          "status": "done",
+          "updatedAt": "2026-12-19T13:06:09Z",
+          "closedAt": "2026-12-19T13:06:09Z",
+          "closedBy": "BerdanMengunogul"
+        },
+        {
+          "number": 107,
+          "title": "Review and merge PR #178: email redesign + Dec 31 wrap email",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/107",
+          "milestone": "delivery",
+          "owners": [
+            "semih"
+          ],
+          "status": "done",
+          "updatedAt": "2026-12-05T19:09:12Z",
+          "closedAt": "2026-12-05T19:09:12Z",
+          "closedBy": "BerdanMengunogul"
+        },
+        {
+          "number": 94,
+          "title": "Decide what happens to signups we can't build a wrap for",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/94",
+          "milestone": "delivery",
+          "owners": [
+            "berdan",
+            "semih"
+          ],
+          "status": "done",
+          "updatedAt": "2026-12-23T23:22:46Z",
+          "closedAt": "2026-12-23T23:22:46Z",
+          "closedBy": "BerdanMengunogul"
+        },
+        {
+          "number": 92,
+          "title": "Share card with our handle and a 'get yours' link",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/92",
+          "milestone": "delivery",
+          "owners": [
+            "semih"
+          ],
+          "status": "done",
+          "updatedAt": "2026-12-19T14:16:06Z",
+          "closedAt": "2026-12-19T14:16:06Z",
+          "closedBy": "BerdanMengunogul"
+        },
+        {
+          "number": 91,
+          "title": "Build the 2026 wrap story page in the chosen design",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/91",
+          "milestone": "delivery",
+          "owners": [
+            "semih"
+          ],
+          "status": "done",
+          "updatedAt": "2026-12-19T13:06:12Z",
+          "closedAt": "2026-12-19T13:06:12Z",
+          "closedBy": "BerdanMengunogul"
+        },
+        {
+          "number": 90,
+          "title": "Decide whether to show the partial RSS result (~50 films) when the full diary isn't ready",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/90",
+          "milestone": "delivery",
+          "owners": [
+            "berdan",
+            "semih"
+          ],
+          "status": "done",
+          "updatedAt": "2026-12-23T23:22:48Z",
+          "closedAt": "2026-12-23T23:22:48Z",
+          "closedBy": "BerdanMengunogul"
+        },
+        {
+          "number": 89,
+          "title": "Design: decide which data goes on the cards",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/89",
+          "milestone": "delivery",
+          "owners": [
+            "berdan",
+            "semih"
+          ],
+          "status": "done",
+          "updatedAt": "2026-12-19T13:06:14Z",
+          "closedAt": "2026-12-19T13:06:14Z",
+          "closedBy": "BerdanMengunogul"
+        },
+        {
+          "number": 73,
+          "title": "Unsubscribe / delete-me link in the emails",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/73",
+          "milestone": "delivery",
+          "owners": [
+            "berdan"
+          ],
+          "status": "done",
+          "updatedAt": "2026-12-19T14:16:00Z",
+          "closedAt": "2026-12-19T14:16:00Z",
+          "closedBy": "BerdanMengunogul"
+        },
+        {
+          "number": 71,
+          "title": "Warm up mail.movieswrapped.com and add DMARC before the Dec 31 send",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/71",
+          "milestone": "delivery",
+          "owners": [
+            "berdan"
+          ],
+          "status": "done",
+          "updatedAt": "2026-12-19T14:34:29Z",
+          "closedAt": "2026-12-19T14:34:29Z",
+          "closedBy": "BerdanMengunogul"
+        },
+        {
+          "number": 70,
+          "title": "Set RESEND_API_KEY and MAIL_FROM on Render",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/70",
+          "milestone": "delivery",
+          "owners": [
+            "semih"
+          ],
+          "status": "done",
+          "updatedAt": "2026-12-05T19:09:05Z",
+          "closedAt": "2026-12-05T19:09:05Z",
+          "closedBy": "BerdanMengunogul"
+        },
+        {
+          "number": 69,
+          "title": "Add the Resend DNS records for mail.movieswrapped.com and verify",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/69",
+          "milestone": "delivery",
+          "owners": [
+            "semih"
+          ],
+          "status": "done",
+          "updatedAt": "2026-12-05T16:51:38Z",
+          "closedAt": "2026-12-05T16:51:38Z",
+          "closedBy": "BerdanMengunogul"
+        },
+        {
+          "number": 68,
+          "title": "Set up the email service (Resend or Postmark) and sending domain",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/68",
+          "milestone": "delivery",
+          "owners": [
+            "berdan"
+          ],
+          "status": "done",
+          "updatedAt": "2026-12-05T19:09:07Z",
+          "closedAt": "2026-12-05T19:06:57Z",
+          "closedBy": "BerdanMengunogul"
+        },
+        {
+          "number": 30,
+          "title": "Merge the waitlist confirmation email (Resend, en/tr)",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/30",
+          "milestone": "delivery",
+          "owners": [
+            "semih"
+          ],
+          "status": "done",
+          "updatedAt": "2026-12-05T14:02:10Z",
+          "closedAt": "2026-12-05T14:02:10Z",
+          "closedBy": "BerdanMengunogul"
+        }
+      ]
+    },
+    {
+      "id": "announce",
+      "name": "Announced",
+      "weight": 10,
+      "summary": "Posts are live on Instagram, X and Letterboxd.",
+      "progress": 0.2857142857142857,
+      "done": 2,
+      "doing": 0,
+      "total": 7,
+      "tasks": [
+        {
+          "number": 119,
+          "title": "AI search visibility: update llms.txt, expand the FAQ, track ChatGPT/Perplexity/AI Overviews weekly",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/119",
+          "milestone": "announce",
+          "owners": [
+            "berdan"
+          ],
+          "status": "todo",
+          "updatedAt": "2026-12-24T16:46:25Z",
+          "closedAt": null,
+          "closedBy": null
+        },
+        {
+          "number": 117,
+          "title": "Technical SEO: verify Google Search Console, sitemap, canonical/hreflang, structured data, OG images",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/117",
+          "milestone": "announce",
+          "owners": [
+            "berdan",
+            "semih"
+          ],
+          "status": "todo",
+          "updatedAt": "2026-12-24T16:46:27Z",
+          "closedAt": null,
+          "closedBy": null
+        },
+        {
+          "number": 82,
+          "title": "Post on Instagram, X and Letterboxd",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/82",
+          "milestone": "announce",
+          "owners": [
+            "berdan",
+            "semih"
+          ],
+          "status": "todo",
+          "updatedAt": "2026-12-24T16:46:43Z",
+          "closedAt": null,
+          "closedBy": null
+        },
+        {
+          "number": 81,
+          "title": "Teaser content and countdown posts",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/81",
+          "milestone": "announce",
+          "owners": [
+            "berdan"
+          ],
+          "status": "todo",
+          "updatedAt": "2026-12-24T16:46:45Z",
+          "closedAt": null,
+          "closedBy": null
+        },
+        {
+          "number": 66,
+          "title": "Tag every post link with ?from= and check which platform brings signups",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/66",
+          "milestone": "announce",
+          "owners": [
+            "berdan"
+          ],
+          "status": "todo",
+          "updatedAt": "2026-12-23T23:22:58Z",
+          "closedAt": null,
+          "closedBy": null
+        },
+        {
+          "number": 118,
+          "title": "SEO landing pages: crawlable 'Letterboxd Wrapped 2026' pages in several languages",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/118",
+          "milestone": "announce",
+          "owners": [
+            "berdan",
+            "semih"
+          ],
+          "status": "done",
+          "updatedAt": "2026-12-19T14:16:07Z",
+          "closedAt": "2026-12-19T14:16:07Z",
+          "closedBy": "BerdanMengunogul"
+        },
+        {
+          "number": 65,
+          "title": "Link preview for /join (title, description, image about the 2026 wrap)",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/65",
+          "milestone": "announce",
+          "owners": [
+            "berdan"
+          ],
+          "status": "done",
+          "updatedAt": "2026-12-19T14:16:01Z",
+          "closedAt": "2026-12-19T14:16:01Z",
+          "closedBy": "BerdanMengunogul"
+        }
+      ]
+    },
+    {
+      "id": "launch",
+      "name": "Launch",
+      "weight": 15,
+      "summary": "Code frozen, test send passed, the drop goes out.",
+      "progress": 0.1875,
+      "done": 3,
+      "doing": 0,
+      "total": 16,
+      "tasks": [
+        {
+          "number": 126,
+          "title": "Fix the 10 mistyped signup emails before Jan 1",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/126",
+          "milestone": "launch",
+          "owners": [
+            "berdan"
+          ],
+          "status": "todo",
+          "updatedAt": "2026-12-25T19:35:46Z",
+          "closedAt": null,
+          "closedBy": null
+        },
+        {
+          "number": 124,
+          "title": "Watch the Supabase free-plan limits around the drop (egress, DB size, disk)",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/124",
+          "milestone": "launch",
+          "owners": [
+            "semih"
+          ],
+          "status": "todo",
+          "updatedAt": "2026-12-24T16:46:46Z",
+          "closedAt": null,
+          "closedBy": null
+        },
+        {
+          "number": 122,
+          "title": "Make the Jan 1 send safe: sender reads wraps from Supabase, small batches, Resend plan confirmed",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/122",
+          "milestone": "launch",
+          "owners": [
+            "berdan",
+            "semih"
+          ],
+          "status": "todo",
+          "updatedAt": "2026-12-24T16:46:23Z",
+          "closedAt": null,
+          "closedBy": null
+        },
+        {
+          "number": 121,
+          "title": "Before the Jan 1 send: remove the /year redirects, or every email link opens /join",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/121",
+          "milestone": "launch",
+          "owners": [
+            "berdan",
+            "semih"
+          ],
+          "status": "todo",
+          "updatedAt": "2026-12-24T16:46:24Z",
+          "closedAt": null,
+          "closedBy": null
+        },
+        {
+          "number": 113,
+          "title": "Dry-run the wrap email sender against the real waitlist",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/113",
+          "milestone": "launch",
+          "owners": [
+            "berdan"
+          ],
+          "status": "todo",
+          "updatedAt": "2026-12-24T16:46:28Z",
+          "closedAt": null,
+          "closedBy": null
+        },
+        {
+          "number": 109,
+          "title": "Check the bounce rate in Resend before the Jan 1 send",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/109",
+          "milestone": "launch",
+          "owners": [
+            "berdan"
+          ],
+          "status": "todo",
+          "updatedAt": "2026-12-24T16:46:29Z",
+          "closedAt": null,
+          "closedBy": null
+        },
+        {
+          "number": 103,
+          "title": "Server-side diary fetch for new users after Jan 1 (currently 403)",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/103",
+          "milestone": "launch",
+          "owners": [
+            "berdan",
+            "semih"
+          ],
+          "status": "todo",
+          "updatedAt": "2026-12-25T16:29:28Z",
+          "closedAt": null,
+          "closedBy": null
+        },
+        {
+          "number": 102,
+          "title": "After Jan 1: keep the site open and input-based",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/102",
+          "milestone": "launch",
+          "owners": [
+            "berdan",
+            "semih"
+          ],
+          "status": "todo",
+          "updatedAt": "2026-12-24T16:46:32Z",
+          "closedAt": null,
+          "closedBy": null
+        },
+        {
+          "number": 101,
+          "title": "Delete waitlist emails after the drop (privacy promise)",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/101",
+          "milestone": "launch",
+          "owners": [
+            "semih"
+          ],
+          "status": "todo",
+          "updatedAt": "2026-12-23T23:22:56Z",
+          "closedAt": null,
+          "closedBy": null
+        },
+        {
+          "number": 100,
+          "title": "Send every wrap on Jan 1",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/100",
+          "milestone": "launch",
+          "owners": [
+            "berdan",
+            "semih"
+          ],
+          "status": "todo",
+          "updatedAt": "2026-12-24T16:46:33Z",
+          "closedAt": null,
+          "closedBy": null
+        },
+        {
+          "number": 99,
+          "title": "Check Render and Netlify can take the Jan 1 traffic",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/99",
+          "milestone": "launch",
+          "owners": [
+            "semih"
+          ],
+          "status": "todo",
+          "updatedAt": "2026-12-24T16:46:34Z",
+          "closedAt": null,
+          "closedBy": null
+        },
+        {
+          "number": 98,
+          "title": "Test send to ourselves on Dec 30",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/98",
+          "milestone": "launch",
+          "owners": [
+            "berdan"
+          ],
+          "status": "todo",
+          "updatedAt": "2026-12-24T16:46:36Z",
+          "closedAt": null,
+          "closedBy": null
+        },
+        {
+          "number": 97,
+          "title": "Code freeze on Dec 29",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/97",
+          "milestone": "launch",
+          "owners": [
+            "berdan",
+            "semih"
+          ],
+          "status": "todo",
+          "updatedAt": "2026-12-05T15:02:44Z",
+          "closedAt": null,
+          "closedBy": null
+        },
+        {
+          "number": 108,
+          "title": "Review and merge PR #179: /join as the homepage until Dec 31",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/108",
+          "milestone": "launch",
+          "owners": [
+            "semih"
+          ],
+          "status": "done",
+          "updatedAt": "2026-12-05T19:09:09Z",
+          "closedAt": "2026-12-05T19:09:09Z",
+          "closedBy": "BerdanMengunogul"
+        },
+        {
+          "number": 104,
+          "title": "Translate the /results page to Turkish (after Dec 31)",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/104",
+          "milestone": "launch",
+          "owners": [
+            "berdan",
+            "semih"
+          ],
+          "status": "done",
+          "updatedAt": "2026-12-23T23:22:53Z",
+          "closedAt": "2026-12-23T23:22:53Z",
+          "closedBy": "BerdanMengunogul"
+        },
+        {
+          "number": 96,
+          "title": "Make sure our Resend plan can send ~1,000 emails on Jan 1",
+          "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/96",
+          "milestone": "launch",
+          "owners": [
+            "berdan"
+          ],
+          "status": "done",
+          "updatedAt": "2026-12-25T19:33:55Z",
+          "closedAt": "2026-12-25T19:33:55Z",
+          "closedBy": "BerdanMengunogul"
+        }
+      ]
+    }
+  ],
+  "goals": [
+    {
+      "id": "signups",
+      "label": "Signups by Dec 30",
+      "target": 1000,
+      "current": 1313,
+      "unit": ""
+    },
+    {
+      "id": "delivered",
+      "label": "Wraps delivered on Jan 1",
+      "target": 95,
+      "current": null,
+      "unit": "%"
+    },
+    {
+      "id": "followers",
+      "label": "New followers by Jan 7",
+      "target": 500,
+      "current": null,
+      "unit": ""
+    }
+  ],
+  "dates": [
+    {
+      "date": "2026-12-10",
+      "label": "Pilot verdict. If Letterboxd blocks us hard, we change the approach here."
+    },
+    {
+      "date": "2026-12-29",
+      "label": "Code freeze"
+    },
+    {
+      "date": "2026-12-30",
+      "label": "Test send to ourselves"
+    },
+    {
+      "date": "2027-01-01",
+      "label": "The drop"
+    }
+  ],
+  "overall": 0.6666071428571427,
+  "currentMilestone": "groundwork",
+  "unsorted": [],
+  "counts": {
+    "done": 46,
+    "doing": 1,
+    "total": 72
+  },
+  "feed": [
+    {
+      "kind": "opened",
+      "title": "feat: new movie types, with a test page (preview only, do not merge)",
+      "who": "BerdanMengunogul",
+      "at": "2026-12-26T00:28:08Z",
+      "url": "https://github.com/SemihMutlu07/movieswrapped/pull/296"
+    },
+    {
+      "kind": "opened",
+      "title": "feat: Film Twin unseen favorites and year preview",
+      "who": "SemihMutlu07",
+      "at": "2026-12-25T21:05:00Z",
+      "url": "https://github.com/SemihMutlu07/movieswrapped/pull/294"
+    },
+    {
+      "kind": "opened",
+      "title": "feat: precomputed year compare numbers (rebase of #283)",
+      "who": "SemihMutlu07",
+      "at": "2026-12-25T21:01:26Z",
+      "url": "https://github.com/SemihMutlu07/movieswrapped/pull/293"
+    },
+    {
+      "kind": "opened",
+      "title": "feat: circles and grain year wrap, with club, weekday and crown cards",
+      "who": "BerdanMengunogul",
+      "at": "2026-12-25T20:20:26Z",
+      "url": "https://github.com/SemihMutlu07/movieswrapped/pull/292"
+    },
+    {
+      "kind": "merged",
+      "title": "fix: Letterboxd posters first, year-checked TMDB only as last resort",
+      "who": "SemihMutlu07",
+      "at": "2026-12-25T19:36:17Z",
+      "url": "https://github.com/SemihMutlu07/movieswrapped/pull/289"
+    },
+    {
+      "kind": "commit",
+      "title": "fix: Letterboxd posters first, year-checked TMDB only as last resort (#289)",
+      "who": "SemihMutlu07",
+      "at": "2026-12-25T19:36:17Z",
+      "url": "https://github.com/SemihMutlu07/movieswrapped/commit/5c161e31597efa0c7025f12ffefba4b6bfbfd3d5"
+    },
+    {
+      "kind": "task",
+      "title": "Close stale PRs #162-164 and sort out the open Dependabot updates in the main repo",
+      "who": "BerdanMengunogul",
+      "at": "2026-12-25T19:33:56Z",
+      "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/105"
+    },
+    {
+      "kind": "task",
+      "title": "Make sure our Resend plan can send ~1,000 emails on Jan 1",
+      "who": "BerdanMengunogul",
+      "at": "2026-12-25T19:33:55Z",
+      "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/96"
+    },
+    {
+      "kind": "merged",
+      "title": "fix: hide the homepage language control",
+      "who": "SemihMutlu07",
+      "at": "2026-12-25T13:20:09Z",
+      "url": "https://github.com/SemihMutlu07/movieswrapped/pull/261"
+    },
+    {
+      "kind": "commit",
+      "title": "fix: hide the homepage language control (#261)",
+      "who": "SemihMutlu07",
+      "at": "2026-12-25T13:20:09Z",
+      "url": "https://github.com/SemihMutlu07/movieswrapped/commit/9f77c72459a9e40beaad2894ec94a12ee3624d08"
+    },
+    {
+      "kind": "merged",
+      "title": "fix: remove the public-diary hint from join landings",
+      "who": "SemihMutlu07",
+      "at": "2026-12-25T13:20:00Z",
+      "url": "https://github.com/SemihMutlu07/movieswrapped/pull/262"
+    },
+    {
+      "kind": "commit",
+      "title": "fix: remove the public-diary hint from join landings (#262)",
+      "who": "SemihMutlu07",
+      "at": "2026-12-25T13:20:00Z",
+      "url": "https://github.com/SemihMutlu07/movieswrapped/commit/bcc2ae19456ab9ef1f13f8ee89ee18b35fa1d636"
+    },
+    {
+      "kind": "merged",
+      "title": "fix: fill year wrap credits from the films catalog",
+      "who": "SemihMutlu07",
+      "at": "2026-12-25T13:19:51Z",
+      "url": "https://github.com/SemihMutlu07/movieswrapped/pull/259"
+    },
+    {
+      "kind": "commit",
+      "title": "fix: fill year wrap credits from the films catalog (#259)",
+      "who": "SemihMutlu07",
+      "at": "2026-12-25T13:19:50Z",
+      "url": "https://github.com/SemihMutlu07/movieswrapped/commit/198a3853e5fab079a85396b368df41324cfc4daf"
+    },
+    {
+      "kind": "merged",
+      "title": "fix: wrap mailer fails closed on an unreadable waitlist or an unsaved row",
+      "who": "SemihMutlu07",
+      "at": "2026-12-25T13:19:42Z",
+      "url": "https://github.com/SemihMutlu07/movieswrapped/pull/280"
+    },
+    {
+      "kind": "commit",
+      "title": "fix: fail closed when the wrap mailer cannot read the waitlist or confirm a row update (#280)",
+      "who": "SemihMutlu07",
+      "at": "2026-12-25T13:19:42Z",
+      "url": "https://github.com/SemihMutlu07/movieswrapped/commit/95e24ec724696c16adaee4ce45e9a55781f1e2e3"
+    },
+    {
+      "kind": "opened",
+      "title": "Fix year wrap card layout, copy, and language control",
+      "who": "SemihMutlu07",
+      "at": "2026-12-25T12:03:45Z",
+      "url": "https://github.com/SemihMutlu07/movieswrapped/pull/291"
+    },
+    {
+      "kind": "merged",
+      "title": "docs: the drop is January 1, 2027",
+      "who": "BerdanMengunogul",
+      "at": "2026-12-24T16:49:01Z",
+      "url": "https://github.com/SemihMutlu07/movieswrapped/pull/288"
+    },
+    {
+      "kind": "commit",
+      "title": "docs: the drop is January 1, 2027 (#288)",
+      "who": "BerdanMengunogul",
+      "at": "2026-12-24T16:49:01Z",
+      "url": "https://github.com/SemihMutlu07/movieswrapped/commit/f8862e7005e6db58608c116ec7bbd3a751ebe358"
+    },
+    {
+      "kind": "merged",
+      "title": "fix: move wrap delivery to January 1, 2027",
+      "who": "SemihMutlu07",
+      "at": "2026-12-24T16:45:13Z",
+      "url": "https://github.com/SemihMutlu07/movieswrapped/pull/281"
+    },
+    {
+      "kind": "commit",
+      "title": "fix: move wrap delivery to January 1, 2027 (#281)",
+      "who": "SemihMutlu07",
+      "at": "2026-12-24T16:45:12Z",
+      "url": "https://github.com/SemihMutlu07/movieswrapped/commit/eff0db23150549111ec4340d43b2e9fd6ef1d499"
+    },
+    {
+      "kind": "opened",
+      "title": "feat: new dark design for the year wrap",
+      "who": "SemihMutlu07",
+      "at": "2026-12-24T16:22:45Z",
+      "url": "https://github.com/SemihMutlu07/movieswrapped/pull/287"
+    },
+    {
+      "kind": "opened",
+      "title": "feat: precomputed year compare numbers",
+      "who": "SemihMutlu07",
+      "at": "2026-12-24T16:07:35Z",
+      "url": "https://github.com/SemihMutlu07/movieswrapped/pull/283"
+    },
+    {
+      "kind": "commit",
+      "title": "fix: compare migration numbers as decimal in baseline check (#263)",
+      "who": "SemihMutlu07",
+      "at": "2026-12-24T08:45:35Z",
+      "url": "https://github.com/SemihMutlu07/movieswrapped/commit/74a0de0cef722f3395713c31a0b3d23d573bc564"
+    },
+    {
+      "kind": "task",
+      "title": "Translate the /results page to Turkish (after Dec 31)",
+      "who": "BerdanMengunogul",
+      "at": "2026-12-23T23:22:53Z",
+      "url": "https://github.com/BerdanMengunogul/movieswrapped-progress/issues/104"
+    }
+  ]
+}
